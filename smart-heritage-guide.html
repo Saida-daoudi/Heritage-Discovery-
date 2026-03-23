@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Smart Heritage Guide AI — Maroc</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --red: #C1272D;
+  --gold: #B8860B;
+  --gold-light: #D4A017;
+  --gold-shine: #F5C842;
+  --cream: #FAF6EE;
+  --dark: #0F0C0A;
+  --dark2: #1A1410;
+  --dark3: #241E18;
+  --text: #E8DCC8;
+  --text-dim: #9B8E78;
+  --white: #FFFFFF;
+  --border: rgba(184,134,11,0.25);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  color: var(--text);
+  font-family: 'Cairo', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── NOISE OVERLAY ── */
+body::before {
+  content:'';
+  position:fixed;inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:.4;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:var(--dark); }
+::-webkit-scrollbar-thumb { background:var(--gold); border-radius:2px; }
+
+/* ══════════════════════════════════════
+   NAV
+══════════════════════════════════════ */
+nav {
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 48px;
+  background:rgba(15,12,10,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-logo {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.5rem;letter-spacing:3px;
+  background:linear-gradient(135deg,var(--gold-shine),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.nav-logo span { color:var(--red);-webkit-text-fill-color:var(--red); }
+
+.nav-links { display:flex;gap:32px;list-style:none; }
+.nav-links a {
+  font-size:.78rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--text-dim);text-decoration:none;
+  transition:color .3s;font-weight:600;
+}
+.nav-links a:hover { color:var(--gold-shine); }
+
+.nav-cta {
+  background:linear-gradient(135deg,var(--red),#8B1A1E);
+  color:var(--white)!important;
+  padding:10px 22px;border-radius:2px;
+  font-size:.75rem!important;letter-spacing:2px;
+  transition:transform .2s,box-shadow .2s!important;
+}
+.nav-cta:hover { transform:translateY(-1px);box-shadow:0 6px 24px rgba(193,39,45,.4)!important; }
+
+/* ══════════════════════════════════════
+   HERO
+══════════════════════════════════════ */
+#hero {
+  min-height:100vh;
+  display:grid;place-items:center;
+  position:relative;overflow:hidden;
+  padding:120px 48px 80px;
+}
+
+.hero-bg {
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 60% at 60% 40%, rgba(184,134,11,.08) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 50% at 10% 80%, rgba(193,39,45,.07) 0%, transparent 60%),
+    linear-gradient(180deg, #0F0C0A 0%, #1A1410 100%);
+}
+
+.hero-pattern {
+  position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(0deg,transparent,transparent 59px,rgba(184,134,11,.04) 60px),
+    repeating-linear-gradient(90deg,transparent,transparent 59px,rgba(184,134,11,.04) 60px);
+  opacity:.5;
+}
+
+/* Geometric Moroccan ornament */
+.hero-ornament {
+  position:absolute;right:-80px;top:50%;transform:translateY(-50%);
+  width:600px;height:600px;
+  opacity:.06;
+  background:
+    conic-gradient(from 0deg, var(--gold) 0deg, transparent 30deg,
+    var(--gold) 60deg, transparent 90deg,
+    var(--gold) 120deg, transparent 150deg,
+    var(--gold) 180deg, transparent 210deg,
+    var(--gold) 240deg, transparent 270deg,
+    var(--gold) 300deg, transparent 330deg, var(--gold) 360deg);
+  border-radius:50%;
+  animation:spin 60s linear infinite;
+}
+@keyframes spin { to { transform:translateY(-50%) rotate(360deg); } }
+
+.hero-content {
+  position:relative;z-index:2;
+  max-width:800px;
+}
+
+.hero-badge {
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(184,134,11,.1);
+  border:1px solid var(--border);
+  padding:6px 16px;border-radius:50px;
+  font-size:.7rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold-light);margin-bottom:32px;
+  animation:fadeUp .8s ease both;
+}
+.hero-badge::before {
+  content:'';width:6px;height:6px;background:var(--gold-shine);
+  border-radius:50%;animation:pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.5)} }
+
+.hero-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3rem,8vw,6.5rem);
+  line-height:.95;font-weight:600;
+  margin-bottom:24px;
+  animation:fadeUp .8s .1s ease both;
+}
+.hero-title em {
+  font-style:italic;
+  background:linear-gradient(135deg,var(--gold-shine),var(--gold-light));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  display:block;
+}
+.hero-title .accent { color:var(--red); }
+
+.hero-desc {
+  font-size:1.05rem;line-height:1.8;color:var(--text-dim);
+  max-width:580px;margin-bottom:48px;
+  animation:fadeUp .8s .2s ease both;
+}
+
+.hero-actions {
+  display:flex;gap:16px;flex-wrap:wrap;
+  animation:fadeUp .8s .3s ease both;
+}
+
+.btn-primary {
+  background:linear-gradient(135deg,var(--red),#8B1A1E);
+  color:var(--white);border:none;
+  padding:16px 36px;border-radius:2px;
+  font-family:'Cairo',sans-serif;font-size:.85rem;
+  letter-spacing:2px;text-transform:uppercase;font-weight:700;
+  cursor:pointer;transition:all .3s;
+  box-shadow:0 0 0 0 rgba(193,39,45,.4);
+}
+.btn-primary:hover {
+  transform:translateY(-2px);
+  box-shadow:0 8px 32px rgba(193,39,45,.5);
+}
+
+.btn-secondary {
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:16px 36px;border-radius:2px;
+  font-family:'Cairo',sans-serif;font-size:.85rem;
+  letter-spacing:2px;text-transform:uppercase;font-weight:600;
+  cursor:pointer;transition:all .3s;
+}
+.btn-secondary:hover {
+  border-color:var(--gold);color:var(--gold-shine);
+}
+
+.hero-stats {
+  position:absolute;bottom:60px;right:48px;
+  display:flex;gap:48px;
+  animation:fadeUp .8s .5s ease both;
+}
+.stat-item { text-align:right; }
+.stat-num {
+  font-family:'Bebas Neue',sans-serif;font-size:2.4rem;
+  background:linear-gradient(135deg,var(--gold-shine),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  line-height:1;
+}
+.stat-label { font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-dim); }
+
+@keyframes fadeUp {
+  from { opacity:0;transform:translateY(30px); }
+  to   { opacity:1;transform:translateY(0); }
+}
+
+/* ══════════════════════════════════════
+   SECTION SHARED
+══════════════════════════════════════ */
+section { padding:100px 48px; }
+
+.section-header {
+  text-align:center;margin-bottom:72px;
+}
+.section-tag {
+  display:inline-block;
+  font-size:.65rem;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:16px;font-weight:700;
+}
+.section-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,4vw,3.5rem);font-weight:600;
+  line-height:1.1;
+}
+.section-title em {
+  font-style:italic;
+  background:linear-gradient(135deg,var(--gold-shine),var(--gold-light));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.section-line {
+  width:60px;height:2px;
+  background:linear-gradient(90deg,var(--red),var(--gold));
+  margin:20px auto 0;
+}
+
+/* ══════════════════════════════════════
+   SERVICES
+══════════════════════════════════════ */
+#services { background:var(--dark2); }
+
+.services-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:2px;
+  max-width:1200px;margin:0 auto;
+}
+
+.service-card {
+  background:var(--dark3);
+  padding:48px 36px;
+  position:relative;overflow:hidden;
+  cursor:pointer;
+  transition:transform .4s,background .3s;
+  group:hover;
+}
+.service-card::before {
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--red),var(--gold));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .4s;
+}
+.service-card:hover { background:#2A2218;transform:translateY(-4px); }
+.service-card:hover::before { transform:scaleX(1); }
+
+.service-icon {
+  font-size:2.5rem;margin-bottom:24px;
+  display:block;
+}
+.service-num {
+  position:absolute;top:24px;right:28px;
+  font-family:'Bebas Neue',sans-serif;font-size:3.5rem;
+  color:rgba(184,134,11,.08);line-height:1;
+}
+.service-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:600;
+  margin-bottom:12px;color:var(--cream);
+}
+.service-desc { font-size:.88rem;line-height:1.8;color:var(--text-dim); }
+
+/* ══════════════════════════════════════
+   MODULES CORE
+══════════════════════════════════════ */
+#modules { background:var(--dark); }
+
+.modules-wrapper {
+  max-width:1200px;margin:0 auto;
+  display:grid;gap:80px;
+}
+
+.module-row {
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+}
+.module-row.reverse { direction:rtl; }
+.module-row.reverse > * { direction:ltr; }
+
+.module-visual {
+  background:var(--dark2);
+  border:1px solid var(--border);
+  border-radius:4px;
+  padding:40px;
+  min-height:300px;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.module-visual::after {
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(193,39,45,.04),rgba(184,134,11,.04));
+  pointer-events:none;
+}
+
+/* Scan animation */
+.scan-demo {
+  width:200px;height:200px;position:relative;
+}
+.scan-frame {
+  width:100%;height:100%;
+  border:2px solid var(--gold);
+  border-radius:4px;
+  position:relative;
+  background:rgba(184,134,11,.03);
+}
+.scan-corner {
+  position:absolute;width:20px;height:20px;
+  border-color:var(--red);border-style:solid;
+}
+.scan-corner.tl { top:-2px;left:-2px;border-width:3px 0 0 3px; }
+.scan-corner.tr { top:-2px;right:-2px;border-width:3px 3px 0 0; }
+.scan-corner.bl { bottom:-2px;left:-2px;border-width:0 0 3px 3px; }
+.scan-corner.br { bottom:-2px;right:-2px;border-width:0 3px 3px 0; }
+.scan-line {
+  position:absolute;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold-shine),transparent);
+  animation:scanMove 2s ease-in-out infinite;
+  box-shadow:0 0 10px var(--gold-shine);
+}
+@keyframes scanMove {
+  0%,100% { top:10%; }
+  50%      { top:85%; }
+}
+.scan-icon { font-size:4rem;display:block;margin:30% auto 0;text-align:center; }
+
+/* Story animation */
+.story-demo {
+  width:100%;
+}
+.story-line {
+  height:2px;background:var(--border);border-radius:1px;margin:10px 0;
+  position:relative;overflow:hidden;
+}
+.story-line::after {
+  content:'';
+  position:absolute;left:-100%;top:0;bottom:0;width:100%;
+  background:linear-gradient(90deg,transparent,var(--gold-light),transparent);
+  animation:storyFlow 2.5s ease infinite;
+}
+@keyframes storyFlow { to { left:200%; } }
+.story-line:nth-child(2) { width:80%; animation-delay:.3s; }
+.story-line:nth-child(3) { width:90%; animation-delay:.6s; }
+.story-line:nth-child(4) { width:60%; animation-delay:.9s; }
+.story-text-big {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;font-style:italic;color:var(--gold-light);
+  margin-bottom:16px;
+}
+
+/* AR demo */
+.ar-demo {
+  position:relative;width:200px;height:200px;
+}
+.ar-circle {
+  position:absolute;border-radius:50%;
+  border:1px solid rgba(184,134,11,.3);
+  animation:arExpand 3s ease infinite;
+}
+.ar-circle:nth-child(1) { inset:0;animation-delay:0s; }
+.ar-circle:nth-child(2) { inset:20px;animation-delay:.5s; }
+.ar-circle:nth-child(3) { inset:40px;animation-delay:1s; }
+.ar-center {
+  position:absolute;inset:60px;
+  background:rgba(193,39,45,.15);
+  border-radius:50%;border:2px solid var(--red);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2rem;
+}
+@keyframes arExpand {
+  0%,100% { transform:scale(1);opacity:1; }
+  50%      { transform:scale(1.08);opacity:.5; }
+}
+
+/* Route demo */
+.route-demo {
+  width:100%;
+}
+.route-stop {
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:4px;
+}
+.route-dot {
+  width:12px;height:12px;border-radius:50%;
+  background:var(--gold);flex-shrink:0;
+}
+.route-dot.active { background:var(--red);box-shadow:0 0 10px var(--red); }
+.route-connector {
+  width:2px;height:24px;background:var(--border);margin-left:5px;
+}
+.route-label {
+  font-size:.82rem;color:var(--text-dim);
+}
+.route-label strong { color:var(--text);display:block;font-size:.88rem; }
+
+.module-info {}
+.module-tag {
+  font-size:.65rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--red);font-weight:700;margin-bottom:12px;display:block;
+}
+.module-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.2rem;font-weight:600;
+  line-height:1.1;margin-bottom:16px;color:var(--cream);
+}
+.module-desc {
+  font-size:.92rem;line-height:1.9;color:var(--text-dim);margin-bottom:28px;
+}
+.module-features { list-style:none; }
+.module-features li {
+  display:flex;align-items:flex-start;gap:12px;
+  font-size:.85rem;color:var(--text-dim);
+  padding:8px 0;border-bottom:1px solid rgba(184,134,11,.08);
+}
+.module-features li::before {
+  content:'◆';color:var(--gold);font-size:.5rem;margin-top:5px;flex-shrink:0;
+}
+
+/* ══════════════════════════════════════
+   AI MODULES
+══════════════════════════════════════ */
+#ai-modules {
+  background:linear-gradient(180deg,var(--dark2) 0%,var(--dark) 100%);
+}
+
+.ai-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;max-width:1200px;margin:0 auto;
+}
+
+.ai-card {
+  background:var(--dark3);
+  border:1px solid var(--border);
+  border-radius:4px;
+  padding:40px 32px;
+  position:relative;overflow:hidden;
+  transition:all .4s;
+}
+.ai-card:hover {
+  border-color:var(--gold);
+  transform:translateY(-6px);
+  box-shadow:0 20px 60px rgba(0,0,0,.4);
+}
+.ai-card::before {
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-shine),transparent);
+  opacity:0;transition:opacity .4s;
+}
+.ai-card:hover::before { opacity:1; }
+
+.ai-card-icon {
+  font-size:2.2rem;margin-bottom:20px;display:block;
+}
+.ai-card-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;font-weight:600;
+  margin-bottom:12px;color:var(--cream);
+}
+.ai-card-desc {
+  font-size:.85rem;line-height:1.8;color:var(--text-dim);
+  margin-bottom:20px;
+}
+.ai-tag {
+  display:inline-block;
+  background:rgba(193,39,45,.1);
+  border:1px solid rgba(193,39,45,.3);
+  color:var(--red);
+  font-size:.65rem;letter-spacing:2px;text-transform:uppercase;
+  padding:4px 12px;border-radius:50px;font-weight:700;
+}
+
+/* ══════════════════════════════════════
+   MARKETPLACE
+══════════════════════════════════════ */
+#marketplace { background:var(--dark2); }
+
+.market-grid {
+  display:grid;grid-template-columns:1.2fr 1fr 1fr;
+  gap:24px;max-width:1200px;margin:0 auto;
+}
+
+.market-main {
+  background:var(--dark3);border:1px solid var(--border);
+  border-radius:4px;padding:48px;
+  grid-row:span 2;
+}
+
+.market-card {
+  background:var(--dark3);border:1px solid var(--border);
+  border-radius:4px;padding:36px;
+  transition:all .3s;
+}
+.market-card:hover {
+  border-color:var(--gold);
+  box-shadow:0 8px 32px rgba(0,0,0,.3);
+}
+
+.artisan-avatar {
+  width:64px;height:64px;border-radius:50%;
+  background:linear-gradient(135deg,var(--red),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;margin-bottom:20px;
+}
+.artisan-name {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-weight:600;
+  color:var(--cream);margin-bottom:4px;
+}
+.artisan-craft {
+  font-size:.75rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);font-weight:600;margin-bottom:16px;
+}
+.artisan-bio {
+  font-size:.85rem;line-height:1.8;color:var(--text-dim);margin-bottom:24px;
+}
+.product-list { list-style:none; }
+.product-item {
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 0;border-bottom:1px solid var(--border);
+  font-size:.85rem;color:var(--text-dim);
+}
+.product-price { color:var(--gold-light);font-weight:600; }
+
+.market-stat {
+  font-family:'Bebas Neue',sans-serif;font-size:2.8rem;
+  background:linear-gradient(135deg,var(--gold-shine),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  display:block;line-height:1;margin-bottom:8px;
+}
+.market-stat-label {
+  font-size:.75rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--text-dim);
+}
+.market-card-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;font-weight:600;color:var(--cream);margin-bottom:20px;
+}
+
+/* ══════════════════════════════════════
+   PLANS
+══════════════════════════════════════ */
+#plans { background:var(--dark); }
+
+.plans-grid {
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:24px;max-width:900px;margin:0 auto;
+}
+
+.plan-card {
+  background:var(--dark3);border:1px solid var(--border);
+  border-radius:4px;padding:48px 36px;
+  position:relative;overflow:hidden;
+  transition:all .4s;text-align:center;
+}
+.plan-card.featured {
+  border-color:var(--gold);
+  background:linear-gradient(135deg,rgba(184,134,11,.06),var(--dark3));
+}
+.plan-card.featured::before {
+  content:'RECOMMANDÉ';
+  position:absolute;top:20px;right:-28px;
+  background:var(--red);
+  color:var(--white);
+  font-size:.6rem;letter-spacing:3px;padding:6px 40px;
+  transform:rotate(45deg);
+}
+.plan-name {
+  font-size:.7rem;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);font-weight:700;margin-bottom:12px;
+}
+.plan-price {
+  font-family:'Bebas Neue',sans-serif;font-size:4rem;
+  color:var(--cream);line-height:1;margin-bottom:4px;
+}
+.plan-price sup { font-size:1.5rem;vertical-align:super; }
+.plan-period { font-size:.78rem;color:var(--text-dim);margin-bottom:32px; }
+.plan-features { list-style:none;text-align:left;margin-bottom:36px; }
+.plan-features li {
+  display:flex;align-items:center;gap:10px;
+  font-size:.85rem;color:var(--text-dim);
+  padding:8px 0;border-bottom:1px solid rgba(184,134,11,.06);
+}
+.check { color:var(--gold-shine);font-size:.8rem; }
+.cross { color:rgba(255,255,255,.2); }
+
+/* ══════════════════════════════════════
+   DASHBOARD PREVIEW
+══════════════════════════════════════ */
+#dashboard { background:var(--dark2); }
+
+.dashboard-frame {
+  max-width:1100px;margin:0 auto;
+  background:var(--dark3);border:1px solid var(--border);
+  border-radius:6px;overflow:hidden;
+}
+.dash-topbar {
+  background:rgba(0,0,0,.4);
+  padding:16px 24px;
+  display:flex;align-items:center;gap:8px;
+  border-bottom:1px solid var(--border);
+}
+.dash-dot {
+  width:10px;height:10px;border-radius:50%;
+}
+.dash-layout {
+  display:grid;grid-template-columns:220px 1fr;min-height:500px;
+}
+.dash-sidebar {
+  background:rgba(0,0,0,.2);
+  border-right:1px solid var(--border);
+  padding:24px;
+}
+.dash-nav-item {
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:3px;
+  font-size:.82rem;color:var(--text-dim);cursor:pointer;
+  transition:all .3s;margin-bottom:4px;
+}
+.dash-nav-item:hover,.dash-nav-item.active {
+  background:rgba(184,134,11,.08);color:var(--gold);
+}
+.dash-main { padding:32px; }
+.dash-stats-row {
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;
+}
+.dash-stat-box {
+  background:rgba(0,0,0,.2);border:1px solid var(--border);
+  border-radius:3px;padding:20px;text-align:center;
+}
+.dash-stat-val {
+  font-family:'Bebas Neue',sans-serif;font-size:1.8rem;
+  color:var(--gold-light);display:block;
+}
+.dash-stat-lbl { font-size:.68rem;letter-spacing:1px;color:var(--text-dim); }
+
+.dash-chart-area {
+  background:rgba(0,0,0,.2);border:1px solid var(--border);
+  border-radius:3px;padding:20px;
+}
+.mini-chart {
+  display:flex;align-items:flex-end;gap:8px;height:80px;
+}
+.bar {
+  flex:1;background:linear-gradient(180deg,var(--gold-light),var(--red));
+  border-radius:2px 2px 0 0;opacity:.7;
+  transition:opacity .3s;
+}
+.bar:hover { opacity:1; }
+
+/* ══════════════════════════════════════
+   GAMIFICATION
+══════════════════════════════════════ */
+#gamification { background:var(--dark); }
+
+.gamif-grid {
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:24px;max-width:1100px;margin:0 auto;
+}
+
+.badge-card {
+  background:var(--dark3);border:1px solid var(--border);
+  border-radius:4px;padding:36px 24px;text-align:center;
+  transition:all .4s;
+}
+.badge-card:hover {
+  border-color:var(--gold);
+  transform:translateY(-4px);
+  box-shadow:0 16px 40px rgba(0,0,0,.4);
+}
+.badge-icon {
+  width:72px;height:72px;border-radius:50%;
+  margin:0 auto 16px;display:flex;align-items:center;justify-content:center;
+  font-size:2rem;
+}
+.badge-icon.gold { background:linear-gradient(135deg,var(--gold-shine),var(--gold)); }
+.badge-icon.red  { background:linear-gradient(135deg,var(--red),#8B1A1E); }
+.badge-icon.silver { background:linear-gradient(135deg,#C0C0C0,#A0A0A0); }
+.badge-icon.bronze { background:linear-gradient(135deg,#CD7F32,#A0522D); }
+.badge-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;font-weight:600;color:var(--cream);margin-bottom:8px;
+}
+.badge-desc { font-size:.78rem;color:var(--text-dim); }
+.badge-pts {
+  display:inline-block;margin-top:12px;
+  background:rgba(184,134,11,.1);border:1px solid var(--border);
+  padding:3px 12px;border-radius:50px;
+  font-size:.7rem;letter-spacing:2px;color:var(--gold);
+}
+
+/* ══════════════════════════════════════
+   ROADMAP
+══════════════════════════════════════ */
+#roadmap { background:var(--dark2); }
+
+.roadmap-track {
+  max-width:900px;margin:0 auto;
+  position:relative;
+}
+.roadmap-track::before {
+  content:'';
+  position:absolute;left:50%;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,var(--red),var(--gold),var(--red));
+  transform:translateX(-50%);
+}
+
+.roadmap-item {
+  display:grid;grid-template-columns:1fr 60px 1fr;
+  gap:0;margin-bottom:60px;align-items:start;
+}
+.roadmap-item:nth-child(even) .rm-content { grid-column:3; }
+.roadmap-item:nth-child(even) .rm-empty   { grid-column:1;grid-row:1; }
+
+.rm-content {
+  background:var(--dark3);border:1px solid var(--border);
+  border-radius:4px;padding:32px;
+  transition:all .4s;
+}
+.rm-content:hover { border-color:var(--gold); }
+
+.rm-phase {
+  font-size:.65rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--red);font-weight:700;margin-bottom:8px;
+}
+.rm-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-weight:600;color:var(--cream);margin-bottom:12px;
+}
+.rm-list { list-style:none; }
+.rm-list li {
+  font-size:.82rem;color:var(--text-dim);
+  padding:4px 0;padding-left:16px;position:relative;
+}
+.rm-list li::before {
+  content:'—';position:absolute;left:0;color:var(--gold-light);
+}
+
+.rm-node {
+  display:flex;align-items:center;justify-content:center;
+  padding-top:24px;
+}
+.rm-dot {
+  width:18px;height:18px;border-radius:50%;
+  background:var(--gold);border:3px solid var(--dark2);
+  box-shadow:0 0 0 4px rgba(184,134,11,.2);
+}
+.rm-dot.active { background:var(--red);box-shadow:0 0 0 4px rgba(193,39,45,.2); }
+
+.rm-empty {}
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+footer {
+  background:var(--dark);
+  border-top:1px solid var(--border);
+  padding:60px 48px 36px;
+  text-align:center;
+}
+.footer-logo {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2rem;letter-spacing:4px;
+  background:linear-gradient(135deg,var(--gold-shine),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:16px;display:block;
+}
+.footer-tagline {
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:1.1rem;color:var(--text-dim);
+  margin-bottom:32px;
+}
+.footer-ornament {
+  width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:0 auto 24px;
+}
+.footer-copy { font-size:.75rem;color:var(--text-dim);letter-spacing:1px; }
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media(max-width:900px) {
+  nav { padding:16px 24px; }
+  .nav-links { display:none; }
+  section { padding:80px 24px; }
+  .hero-stats { position:static;margin-top:48px;flex-wrap:wrap;gap:24px;justify-content:center; }
+  .module-row,.module-row.reverse { grid-template-columns:1fr; }
+  .module-row.reverse { direction:ltr; }
+  .ai-grid,.plans-grid { grid-template-columns:1fr; }
+  .market-grid { grid-template-columns:1fr; }
+  .dash-layout { grid-template-columns:1fr; }
+  .dash-sidebar { display:none; }
+  .dash-stats-row { grid-template-columns:1fr 1fr; }
+  .gamif-grid { grid-template-columns:1fr 1fr; }
+  .roadmap-track::before { left:20px; }
+  .roadmap-item { grid-template-columns:40px 1fr; }
+  .rm-empty { display:none; }
+  .rm-node { grid-column:1;justify-content:flex-start;padding-top:28px; }
+  .rm-content { grid-column:2!important; }
+  .hero-ornament { display:none; }
+  #hero { padding:120px 24px 80px; }
+  .hero-actions { flex-direction:column; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="nav-logo">SMART<span>·</span>HERITAGE</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#modules">Modules</a></li>
+    <li><a href="#ai-modules">IA Avancée</a></li>
+    <li><a href="#marketplace">Marketplace</a></li>
+    <li><a href="#plans">Plans</a></li>
+    <li><a href="#dashboard" class="nav-cta">Commencer</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-ornament"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">🇲🇦 Plateforme IA · Patrimoine Marocain</div>
+    <h1 class="hero-title">
+      Explorez,<br>
+      <em>Vivez & Investissez</em>
+      dans le <span class="accent">Patrimoine</span>
+    </h1>
+    <p class="hero-desc">
+      Une plateforme intelligente qui combine Intelligence Artificielle, Réalité Augmentée et storytelling culturel pour transformer votre expérience du patrimoine marocain.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('modules').scrollIntoView({behavior:'smooth'})">
+        Commencer l'exploration
+      </button>
+      <button class="btn-secondary" onclick="document.getElementById('ai-modules').scrollIntoView({behavior:'smooth'})">
+        Découvrir l'IA
+      </button>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Monuments</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">12</div>
+      <div class="stat-label">Villes</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">AR</div>
+      <div class="stat-label">Réalité Augmentée</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section id="services">
+  <div class="section-header">
+    <div class="section-tag">Ce que nous offrons</div>
+    <h2 class="section-title">Quatre <em>Piliers</em> Fondamentaux</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-num">01</span>
+      <span class="service-icon">🏛️</span>
+      <div class="service-title">Scanner un Monument</div>
+      <p class="service-desc">Pointez votre caméra sur n'importe quel monument marocain. Notre IA l'identifie instantanément via YOLOv8 et ResNet.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">02</span>
+      <span class="service-icon">📖</span>
+      <div class="service-title">Storytelling IA</div>
+      <p class="service-desc">Des récits immersifs générés dynamiquement dans votre langue, avec narration audio et personnages historiques.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">03</span>
+      <span class="service-icon">🗺️</span>
+      <div class="service-title">Routes Intelligentes</div>
+      <p class="service-desc">Itinéraires personnalisés optimisés selon votre temps, budget et centres d'intérêt culturels.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-num">04</span>
+      <span class="service-icon">🎭</span>
+      <div class="service-title">Expérience Locale</div>
+      <p class="service-desc">Connexion directe avec artisans, restaurants et hôtels locaux authentiques pour une immersion totale.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MODULES ══ -->
+<section id="modules">
+  <div class="section-header">
+    <div class="section-tag">Fonctionnalités Principales</div>
+    <h2 class="section-title">Modules <em>Détaillés</em></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="modules-wrapper">
+
+    <!-- Module 1: Image Recognition -->
+    <div class="module-row">
+      <div class="module-visual">
+        <div class="scan-demo">
+          <div class="scan-frame">
+            <div class="scan-corner tl"></div>
+            <div class="scan-corner tr"></div>
+            <div class="scan-corner bl"></div>
+            <div class="scan-corner br"></div>
+            <div class="scan-line"></div>
+            <span class="scan-icon">🕌</span>
+          </div>
+        </div>
+      </div>
+      <div class="module-info">
+        <span class="module-tag">Module 01 — Reconnaissance</span>
+        <h3 class="module-title">Identification Visuelle de Monuments</h3>
+        <p class="module-desc">Capturez ou uploadez une image d'un monument marocain. Notre IA, propulsée par YOLOv8 et ResNet, l'identifie avec précision et vous fournit une fiche complète en temps réel.</p>
+        <ul class="module-features">
+          <li>Reconnaissance via caméra en temps réel</li>
+          <li>Upload d'images depuis la galerie</li>
+          <li>Technologies YOLOv8 + ResNet</li>
+          <li>Fiche historique instantanée</li>
+          <li>Support hors-ligne (cache local)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Module 2: AI Storytelling -->
+    <div class="module-row reverse">
+      <div class="module-visual">
+        <div class="story-demo">
+          <div class="story-text-big">« La Koutoubia fut érigée au XIIe siècle... »</div>
+          <div class="story-line"></div>
+          <div class="story-line"></div>
+          <div class="story-line"></div>
+          <div class="story-line"></div>
+          <div style="margin-top:20px;display:flex;gap:12px;justify-content:center">
+            <div style="background:rgba(193,39,45,.15);border:1px solid rgba(193,39,45,.3);border-radius:2px;padding:8px 16px;font-size:.75rem;color:var(--red)">▶ Écouter</div>
+            <div style="background:rgba(184,134,11,.1);border:1px solid var(--border);border-radius:2px;padding:8px 16px;font-size:.75rem;color:var(--gold)">🌍 Langue</div>
+          </div>
+        </div>
+      </div>
+      <div class="module-info">
+        <span class="module-tag">Module 02 — Storytelling</span>
+        <h3 class="module-title">Narration Immersive Générée par IA</h3>
+        <p class="module-desc">Le moteur IA génère des récits dynamiques et captivants pour chaque monument, disponibles en plusieurs langues avec narration audio Text-to-Speech.</p>
+        <ul class="module-features">
+          <li>Génération dynamique de récits historiques</li>
+          <li>Support multilingue (AR / FR / EN / ES)</li>
+          <li>Narration audio Text-to-Speech</li>
+          <li>Mode histoire interactif avec choix utilisateur</li>
+          <li>Personnages historiques en IA générative</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Module 3: AR Reconstruction -->
+    <div class="module-row">
+      <div class="module-visual">
+        <div class="ar-demo">
+          <div class="ar-circle"></div>
+          <div class="ar-circle"></div>
+          <div class="ar-circle"></div>
+          <div class="ar-center">🏰</div>
+        </div>
+        <div style="position:absolute;bottom:20px;left:0;right:0;text-align:center">
+          <div style="display:inline-flex;gap:16px">
+            <div style="font-size:.7rem;color:var(--text-dim);text-align:center">
+              <div style="font-size:1.2rem">📷</div>Présent
+            </div>
+            <div style="font-size:.7rem;color:var(--gold);text-align:center">
+              <div style="font-size:1.2rem">⏳</div>Passé AR
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="module-info">
+        <span class="module-tag">Module 03 — Réalité Augmentée</span>
+        <h3 class="module-title">Reconstruction AR dans le Temps</h3>
+        <p class="module-desc">Visualisez les monuments dans leur état historique original grâce à la Réalité Augmentée. Comparez passé et présent en superposant les reconstituions 3D sur la réalité.</p>
+        <ul class="module-features">
+          <li>Modèles 3D interactifs des monuments</li>
+          <li>Superposition AR passé/présent</li>
+          <li>Rotation et zoom sur les modèles</li>
+          <li>Double clic pour explorer en détail</li>
+          <li>Téléchargement de souvenirs 3D</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Module 4: Smart Routes -->
+    <div class="module-row reverse">
+      <div class="module-visual">
+        <div class="route-demo">
+          <div class="route-stop">
+            <div class="route-dot active"></div>
+            <div class="route-label"><strong>Bab Bou Jeloud</strong>Point de départ · 9:00</div>
+          </div>
+          <div class="route-connector"></div>
+          <div class="route-stop">
+            <div class="route-dot"></div>
+            <div class="route-label"><strong>Médersa Al-Attarine</strong>15 min à pied · 9:30</div>
+          </div>
+          <div class="route-connector"></div>
+          <div class="route-stop">
+            <div class="route-dot"></div>
+            <div class="route-label"><strong>Musée Dar Batha</strong>10 min · 10:15</div>
+          </div>
+          <div class="route-connector"></div>
+          <div class="route-stop">
+            <div class="route-dot"></div>
+            <div class="route-label"><strong>Tanneries Chouara</strong>20 min · 11:00</div>
+          </div>
+          <div style="margin-top:16px;background:rgba(184,134,11,.08);border:1px solid var(--border);padding:10px 16px;border-radius:2px">
+            <span style="font-size:.75rem;color:var(--gold)">⏱ 4h · 💰 Gratuit · 🚶 Marche</span>
+          </div>
+        </div>
+      </div>
+      <div class="module-info">
+        <span class="module-tag">Module 04 — Routes Intelligentes</span>
+        <h3 class="module-title">Générateur d'Itinéraires Personnalisés</h3>
+        <p class="module-desc">L'IA conçoit des parcours culturels optimisés selon vos préférences, votre temps disponible et votre budget. Chaque itinéraire est unique et adaptatif.</p>
+        <ul class="module-features">
+          <li>Itinéraires sur mesure par IA</li>
+          <li>Optimisation temps + budget</li>
+          <li>Intégration GPS et cartes interactives</li>
+          <li>Recommandations restaurants & hôtels en route</li>
+          <li>Adaptation en temps réel selon météo</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ AI MODULES ══ -->
+<section id="ai-modules">
+  <div class="section-header">
+    <div class="section-tag">Intelligence Artificielle Avancée</div>
+    <h2 class="section-title">Modules IA <em>de Pointe</em></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="ai-grid">
+    <div class="ai-card">
+      <span class="ai-card-icon">🤖</span>
+      <div class="ai-card-title">Chatbot Culturel IA</div>
+      <p class="ai-card-desc">Un assistant intelligent qui répond à toutes vos questions sur le patrimoine marocain, fournit des recommandations personnalisées et guide votre exploration en temps réel.</p>
+      <span class="ai-tag">NLP · GPT</span>
+    </div>
+
+    <div class="ai-card">
+      <span class="ai-card-icon">😊</span>
+      <div class="ai-card-title">Emotion AI</div>
+      <p class="ai-card-desc">Détection de l'engagement émotionnel de l'utilisateur via l'analyse faciale et comportementale. L'expérience s'adapte dynamiquement pour maximiser l'immersion culturelle.</p>
+      <span class="ai-tag">Computer Vision</span>
+    </div>
+
+    <div class="ai-card">
+      <span class="ai-card-icon">📊</span>
+      <div class="ai-card-title">Investment Insights IA</div>
+      <p class="ai-card-desc">Analyse des données touristiques pour identifier les zones à fort potentiel. Génère des rapports détaillés pour les investisseurs souhaitant capitaliser sur le tourisme culturel.</p>
+      <span class="ai-tag">Data Analytics</span>
+    </div>
+
+    <div class="ai-card">
+      <span class="ai-card-icon">🌍</span>
+      <div class="ai-card-title">AI Language Adapter</div>
+      <p class="ai-card-desc">Traduction et adaptation culturelle en temps réel dans 20+ langues. Pas seulement de la traduction — une véritable adaptation culturelle du contenu pour chaque public.</p>
+      <span class="ai-tag">Multilingue</span>
+    </div>
+
+    <div class="ai-card">
+      <span class="ai-card-icon">🎮</span>
+      <div class="ai-card-title">Immersive Story Mode</div>
+      <p class="ai-card-desc">Storytelling interactif où les choix de l'utilisateur influencent le récit. Vivez l'histoire marocaine comme un jeu narratif à embranchements multiples.</p>
+      <span class="ai-tag">Interactive · RPG</span>
+    </div>
+
+    <div class="ai-card">
+      <span class="ai-card-icon">📱</span>
+      <div class="ai-card-title">Mode Hors-Ligne IA</div>
+      <p class="ai-card-desc">Accédez au contenu et aux fonctionnalités principales sans connexion internet. Les modèles IA légers tournent directement sur l'appareil (on-device ML).</p>
+      <span class="ai-tag">On-Device ML</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MARKETPLACE ══ -->
+<section id="marketplace">
+  <div class="section-header">
+    <div class="section-tag">Économie Locale</div>
+    <h2 class="section-title">Marketplace <em>Artisanale</em></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="market-grid">
+    <div class="market-main">
+      <div class="artisan-avatar">🧑‍🎨</div>
+      <div class="artisan-name">Hassan Benali</div>
+      <div class="artisan-craft">Maître Zelligeur · Fès</div>
+      <p class="artisan-bio">Artisan de 3ème génération spécialisé dans le zellige traditionnel de Fès. Ses œuvres ornent des palais et riads à travers le monde. Certifié patrimoine UNESCO.</p>
+      <ul class="product-list">
+        <li class="product-item">
+          <span>Panneau Zellige 30×30cm</span>
+          <span class="product-price">450 MAD</span>
+        </li>
+        <li class="product-item">
+          <span>Fontaine Murale Artisanale</span>
+          <span class="product-price">2 800 MAD</span>
+        </li>
+        <li class="product-item">
+          <span>Formation — 1 Journée</span>
+          <span class="product-price">350 MAD</span>
+        </li>
+        <li class="product-item">
+          <span>Commission sur mesure</span>
+          <span class="product-price">Sur devis</span>
+        </li>
+      </ul>
+      <button class="btn-primary" style="margin-top:24px;width:100%">Contacter l'Artisan</button>
+    </div>
+
+    <div class="market-card">
+      <div class="market-card-title">🏪 Impact Marketplace</div>
+      <span class="market-stat">2 400+</span>
+      <div class="market-stat-label" style="margin-bottom:24px">Artisans référencés</div>
+      <span class="market-stat">18</span>
+      <div class="market-stat-label" style="margin-bottom:24px">Métiers d'art</div>
+      <span class="market-stat">0%</span>
+      <div class="market-stat-label">Commission sur ventes directes</div>
+    </div>
+
+    <div class="market-card">
+      <div class="market-card-title">🎁 Souvenir Digital</div>
+      <p style="font-size:.85rem;color:var(--text-dim);line-height:1.8;margin-bottom:20px">
+        Générez un rapport personnalisé de vos visites : monuments explorés, artisans rencontrés, récits collectés. Un souvenir numérique unique et exportable.
+      </p>
+      <button class="btn-secondary" style="width:100%;font-size:.75rem">Générer mon rapport</button>
+    </div>
+
+    <div class="market-card">
+      <div class="market-card-title">🏨 Partenaires Locaux</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <span style="background:rgba(184,134,11,.08);border:1px solid var(--border);padding:6px 12px;border-radius:2px;font-size:.75rem;color:var(--text-dim)">🍽️ Restaurants</span>
+        <span style="background:rgba(184,134,11,.08);border:1px solid var(--border);padding:6px 12px;border-radius:2px;font-size:.75rem;color:var(--text-dim)">🏠 Riads</span>
+        <span style="background:rgba(184,134,11,.08);border:1px solid var(--border);padding:6px 12px;border-radius:2px;font-size:.75rem;color:var(--text-dim)">🧭 Guides</span>
+        <span style="background:rgba(184,134,11,.08);border:1px solid var(--border);padding:6px 12px;border-radius:2px;font-size:.75rem;color:var(--text-dim)">🛍️ Souks</span>
+        <span style="background:rgba(184,134,11,.08);border:1px solid var(--border);padding:6px 12px;border-radius:2px;font-size:.75rem;color:var(--text-dim)">🎶 Musique</span>
+        <span style="background:rgba(184,134,11,.08);border:1px solid var(--border);padding:6px 12px;border-radius:2px;font-size:.75rem;color:var(--text-dim)">🍵 Cafés</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PLANS ══ -->
+<section id="plans">
+  <div class="section-header">
+    <div class="section-tag">Tarification</div>
+    <h2 class="section-title">Choisissez votre <em>Plan</em></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="plans-grid">
+    <div class="plan-card">
+      <div class="plan-name">Gratuit</div>
+      <div class="plan-price"><sup></sup>0</div>
+      <div class="plan-period">Pour toujours</div>
+      <ul class="plan-features">
+        <li><span class="check">✦</span>10 scans / 24h</li>
+        <li><span class="check">✦</span>Storytelling basique</li>
+        <li><span class="check">✦</span>Carte interactive</li>
+        <li><span class="cross">✗</span><span style="opacity:.4">Dashboard personnel</span></li>
+        <li><span class="cross">✗</span><span style="opacity:.4">AR Reconstruction</span></li>
+        <li><span class="cross">✗</span><span style="opacity:.4">Mode hors-ligne</span></li>
+      </ul>
+      <button class="btn-secondary" style="width:100%">Commencer</button>
+    </div>
+
+    <div class="plan-card featured">
+      <div class="plan-name">Enregistré</div>
+      <div class="plan-price"><sup>MAD </sup>29</div>
+      <div class="plan-period">par mois</div>
+      <ul class="plan-features">
+        <li><span class="check">✦</span>20 scans / 24h</li>
+        <li><span class="check">✦</span>Dashboard complet</li>
+        <li><span class="check">✦</span>Historique des visites</li>
+        <li><span class="check">✦</span>Chatbot IA</li>
+        <li><span class="check">✦</span>Gamification & badges</li>
+        <li><span class="cross">✗</span><span style="opacity:.4">AR avancée</span></li>
+      </ul>
+      <button class="btn-primary" style="width:100%">S'inscrire</button>
+    </div>
+
+    <div class="plan-card">
+      <div class="plan-name">Premium</div>
+      <div class="plan-price"><sup>MAD </sup>99</div>
+      <div class="plan-period">par mois</div>
+      <ul class="plan-features">
+        <li><span class="check">✦</span>Scans illimités</li>
+        <li><span class="check">✦</span>AR Reconstruction HD</li>
+        <li><span class="check">✦</span>Mode hors-ligne complet</li>
+        <li><span class="check">✦</span>Investment Insights</li>
+        <li><span class="check">✦</span>Souvenir digital personnalisé</li>
+        <li><span class="check">✦</span>Accès prioritaire nouveautés</li>
+      </ul>
+      <button class="btn-secondary" style="width:100%">Passer Premium</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DASHBOARD ══ -->
+<section id="dashboard">
+  <div class="section-header">
+    <div class="section-tag">Espace Utilisateur</div>
+    <h2 class="section-title">Votre <em>Dashboard</em> Personnel</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="dashboard-frame">
+    <div class="dash-topbar">
+      <div class="dash-dot" style="background:#C1272D"></div>
+      <div class="dash-dot" style="background:#B8860B"></div>
+      <div class="dash-dot" style="background:#4CAF50"></div>
+      <span style="margin-left:16px;font-size:.75rem;color:var(--text-dim)">Smart Heritage Guide — Dashboard</span>
+    </div>
+    <div class="dash-layout">
+      <div class="dash-sidebar">
+        <div style="font-size:.65rem;letter-spacing:3px;color:var(--text-dim);text-transform:uppercase;margin-bottom:20px">Navigation</div>
+        <div class="dash-nav-item active">🏛️ &nbsp;Vue d'ensemble</div>
+        <div class="dash-nav-item">📷 &nbsp;Historique Scans</div>
+        <div class="dash-nav-item">🗺️ &nbsp;Monuments Visités</div>
+        <div class="dash-nav-item">🏆 &nbsp;Mes Badges</div>
+        <div class="dash-nav-item">📊 &nbsp;Statistiques</div>
+        <div class="dash-nav-item">💎 &nbsp;Mon Plan</div>
+        <div style="margin-top:auto;padding-top:24px;border-top:1px solid var(--border)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--gold));display:flex;align-items:center;justify-content:center;font-size:1rem">👤</div>
+            <div>
+              <div style="font-size:.8rem;color:var(--text)">Ahmed K.</div>
+              <div style="font-size:.65rem;color:var(--gold)">Premium</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dash-main">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--cream)">Bonjour, Ahmed 👋</div>
+            <div style="font-size:.78rem;color:var(--text-dim)">Continuez votre exploration culturelle</div>
+          </div>
+          <div style="background:rgba(193,39,45,.1);border:1px solid rgba(193,39,45,.3);padding:8px 16px;border-radius:2px;font-size:.75rem;color:var(--red)">🔴 EN DIRECT</div>
+        </div>
+        <div class="dash-stats-row">
+          <div class="dash-stat-box">
+            <span class="dash-stat-val">47</span>
+            <div class="dash-stat-lbl">Scans totaux</div>
+          </div>
+          <div class="dash-stat-box">
+            <span class="dash-stat-val">23</span>
+            <div class="dash-stat-lbl">Monuments visités</div>
+          </div>
+          <div class="dash-stat-box">
+            <span class="dash-stat-val">8</span>
+            <div class="dash-stat-lbl">Badges obtenus</div>
+          </div>
+          <div class="dash-stat-box">
+            <span class="dash-stat-val">1240</span>
+            <div class="dash-stat-lbl">Points XP</div>
+          </div>
+        </div>
+        <div class="dash-chart-area">
+          <div style="font-size:.8rem;color:var(--text-dim);margin-bottom:16px">Activité des 7 derniers jours</div>
+          <div class="mini-chart">
+            <div class="bar" style="height:40%"></div>
+            <div class="bar" style="height:70%"></div>
+            <div class="bar" style="height:55%"></div>
+            <div class="bar" style="height:90%"></div>
+            <div class="bar" style="height:65%"></div>
+            <div class="bar" style="height:80%"></div>
+            <div class="bar" style="height:100%"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:.68rem;color:var(--text-dim)">
+            <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GAMIFICATION ══ -->
+<section id="gamification">
+  <div class="section-header">
+    <div class="section-tag">Engagement & Récompenses</div>
+    <h2 class="section-title">Système de <em>Gamification</em></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="gamif-grid">
+    <div class="badge-card">
+      <div class="badge-icon gold">🏛️</div>
+      <div class="badge-title">Gardien du Patrimoine</div>
+      <p class="badge-desc">Visiter 50 monuments historiques certifiés UNESCO</p>
+      <span class="badge-pts">500 XP</span>
+    </div>
+    <div class="badge-card">
+      <div class="badge-icon red">📸</div>
+      <div class="badge-title">Œil de Lynx</div>
+      <p class="badge-desc">Effectuer 100 scans précis de monuments</p>
+      <span class="badge-pts">250 XP</span>
+    </div>
+    <div class="badge-card">
+      <div class="badge-icon silver">🗺️</div>
+      <div class="badge-title">Explorateur des Médinas</div>
+      <p class="badge-desc">Parcourir 10 itinéraires dans les médinas historiques</p>
+      <span class="badge-pts">300 XP</span>
+    </div>
+    <div class="badge-card">
+      <div class="badge-icon bronze">🤝</div>
+      <div class="badge-title">Ambassadeur Local</div>
+      <p class="badge-desc">Acheter auprès de 20 artisans différents</p>
+      <span class="badge-pts">200 XP</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ROADMAP ══ -->
+<section id="roadmap">
+  <div class="section-header">
+    <div class="section-tag">Vision & Développement</div>
+    <h2 class="section-title">Notre <em>Roadmap</em></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="roadmap-track">
+
+    <div class="roadmap-item">
+      <div class="rm-content">
+        <div class="rm-phase">Phase 1 · Q1 2025</div>
+        <div class="rm-title">MVP — Produit Minimum Viable</div>
+        <ul class="rm-list">
+          <li>Reconnaissance d'images (YOLOv8)</li>
+          <li>Storytelling basique</li>
+          <li>Carte interactive</li>
+          <li>Système utilisateurs (Free / Enregistré)</li>
+        </ul>
+      </div>
+      <div class="rm-node"><div class="rm-dot active"></div></div>
+      <div class="rm-empty"></div>
+    </div>
+
+    <div class="roadmap-item">
+      <div class="rm-empty"></div>
+      <div class="rm-node"><div class="rm-dot"></div></div>
+      <div class="rm-content">
+        <div class="rm-phase">Phase 2 · Q3 2025</div>
+        <div class="rm-title">Améliorations IA</div>
+        <ul class="rm-list">
+          <li>Chatbot culturel IA avancé</li>
+          <li>Emotion AI & adaptation dynamique</li>
+          <li>Investment Insights Dashboard</li>
+          <li>Mode hors-ligne complet</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="roadmap-item">
+      <div class="rm-content">
+        <div class="rm-phase">Phase 3 · Q1 2026</div>
+        <div class="rm-title">AR + Marketplace</div>
+        <ul class="rm-list">
+          <li>Réalité Augmentée plein écran</li>
+          <li>Marketplace artisanale complète</li>
+          <li>Gamification avancée</li>
+          <li>Expansion régionale (Maghreb)</li>
+        </ul>
+      </div>
+      <div class="rm-node"><div class="rm-dot"></div></div>
+      <div class="rm-empty"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <span class="footer-logo">SMART HERITAGE GUIDE AI</span>
+  <div class="footer-tagline">« Nous construisons un écosystème intelligent qui connecte patrimoine, technologie et investissement. »</div>
+  <div class="footer-ornament"></div>
+  <div style="display:flex;justify-content:center;gap:48px;margin-bottom:32px;flex-wrap:wrap">
+    <a href="#services" style="font-size:.75rem;letter-spacing:2px;color:var(--text-dim);text-decoration:none;text-transform:uppercase">Services</a>
+    <a href="#modules" style="font-size:.75rem;letter-spacing:2px;color:var(--text-dim);text-decoration:none;text-transform:uppercase">Modules</a>
+    <a href="#marketplace" style="font-size:.75rem;letter-spacing:2px;color:var(--text-dim);text-decoration:none;text-transform:uppercase">Marketplace</a>
+    <a href="#plans" style="font-size:.75rem;letter-spacing:2px;color:var(--text-dim);text-decoration:none;text-transform:uppercase">Plans</a>
+  </div>
+  <div class="footer-copy">© 2025 Smart Heritage Guide AI · Maroc · Tous droits réservés</div>
+</footer>
+
+</body>
+</html>
